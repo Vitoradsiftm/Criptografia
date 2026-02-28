@@ -1,28 +1,50 @@
-# 🔐 Block Cipher Project (Baseado em AES)
+# 🔐 Implementação de Cifra de Bloco Personalizada em Python
 
-Este projeto implementa um algoritmo de cifragem e decifragem baseado em cifras de bloco (AES), capaz de criptografar arquivos binários como imagens (.jpg/.png) e documentos (.pdf), sem o uso de bibliotecas de criptografia prontas.
+## 📌 Descrição do Projeto
 
-## 📌 Fundamentação Teórica
+Este projeto implementa uma cifra de bloco simétrica desenvolvida manualmente em Python, com suporte à criptografia e descriptografia de arquivos binários (como imagens, PDFs, textos, etc).
 
-A cifra de bloco é uma técnica criptográfica que divide os dados em blocos de tamanho fixo (16 bytes). Cada bloco passa por múltiplas transformações:
+A implementação segue o modelo de uma cifra de bloco clássica, operando em blocos de 16 bytes, incluindo:
 
-- XOR com chave
-- Substituição de bytes
+- Geração de chave
+- Operação XOR
+- Substituição
 - Permutação
-- Novamente XOR com chave
+- Padding PKCS#7
+- Processamento binário de arquivos
 
-O algoritmo também utiliza padding PKCS#7 para garantir que o tamanho dos dados seja múltiplo de 16 bytes.
+O objetivo é demonstrar, na prática, os conceitos fundamentais de criptografia simétrica.
 
-## 📦 Funcionalidades
+---
 
-- Criptografia de arquivos binários
-- Decifragem com recuperação exata
-- Chave definida pelo usuário
-- Padding PKCS#7 implementado manualmente
+## 🧠 Conceitos Criptográficos Utilizados
 
-## ▶️ Execução
+### 🔹 1. Cifra de Bloco
 
-Execute:
+A cifra opera sobre blocos fixos de 16 bytes.  
+Cada bloco passa por uma sequência de transformações reversíveis.
 
-```bash
-python main.py
+Esse modelo é semelhante ao funcionamento estrutural do AES.
+
+---
+
+### 🔹 2. Geração de Chave
+
+A chave fornecida pelo usuário é convertida para 16 bytes:
+
+- Se maior que 16 → truncada
+- Se menor que 16 → preenchida com bytes `\0`
+
+Isso garante tamanho fixo de chave.
+
+---
+
+### 🔹 3. Estrutura da Criptografia
+
+Cada bloco passa pelas seguintes etapas:
+
+1. XOR com a chave
+2. Substituição (+17 módulo 256)
+3. Permutação (inversão dos bytes)
+4. XOR final com a chave
+
